@@ -1,0 +1,472 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink: #f7fbff;
+  --muted: #9fb0c3;
+  --panel: rgba(16, 24, 32, 0.88);
+  --panel-strong: #14212c;
+  --line: rgba(255, 255, 255, 0.14);
+  --teal: #38d9c3;
+  --coral: #ff6f61;
+  --yellow: #ffd166;
+  --blue: #4ea1ff;
+  --green: #66d685;
+  --danger: #ff4f6d;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(56, 217, 195, 0.18), transparent 28rem),
+    linear-gradient(135deg, #101820 0%, #1d2330 45%, #2d1f2a 100%);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 560px;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--teal), var(--yellow));
+  color: #101820;
+  font-weight: 900;
+  letter-spacing: 0;
+  box-shadow: 0 8px 20px rgba(56, 217, 195, 0.25);
+}
+
+.brand p,
+.brand h1 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  letter-spacing: 0;
+}
+
+.icon-button,
+.secondary-button,
+.primary-button,
+.power-button,
+.room-button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.icon-button:hover,
+.secondary-button:hover,
+.primary-button:hover,
+.power-button:hover,
+.room-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon-button {
+  width: 84px;
+  padding: 0 10px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 28vw, 350px);
+  gap: 12px;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f1924;
+  box-shadow: var(--shadow);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  touch-action: none;
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+
+.sdk-status {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(56, 217, 195, 0.22);
+  border-radius: 8px;
+  color: var(--teal);
+  background: rgba(56, 217, 195, 0.08);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 4px;
+  min-height: 74px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.stat-card span,
+.meter-top,
+.section-title span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  align-self: end;
+  min-width: 0;
+  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.meter-wrap,
+.panel-section {
+  display: grid;
+  gap: 8px;
+}
+
+.meter-top,
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title strong,
+.meter-top span:last-child {
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.meter {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.meter span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--yellow), var(--danger));
+  transition: width 180ms ease;
+}
+
+.room-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.room-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.room-button.is-active {
+  border-color: rgba(56, 217, 195, 0.72);
+  background: rgba(56, 217, 195, 0.14);
+}
+
+.room-button small {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.power-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.power-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.power-button span {
+  font-weight: 900;
+}
+
+.power-button strong {
+  display: grid;
+  min-width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel-strong);
+  color: var(--yellow);
+  font-size: 0.82rem;
+}
+
+.secondary-button,
+.primary-button {
+  width: 100%;
+  padding: 0 16px;
+  font-weight: 900;
+}
+
+.primary-button {
+  border-color: rgba(255, 209, 102, 0.8);
+  background: linear-gradient(135deg, var(--yellow), var(--coral));
+  color: #101820;
+}
+
+.secondary-button {
+  margin-top: auto;
+}
+
+.overlay-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  width: min(420px, calc(100% - 32px));
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(16, 24, 32, 0.92);
+  box-shadow: var(--shadow);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.overlay-panel.compact {
+  width: min(320px, calc(100% - 32px));
+}
+
+.overlay-panel .kicker {
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.overlay-panel h2,
+.overlay-panel p {
+  margin: 0;
+}
+
+.overlay-panel h2 {
+  font-size: clamp(1.55rem, 4vw, 2.35rem);
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+.overlay-panel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.overlay-panel .key-hint {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  z-index: 3;
+  max-width: min(460px, calc(100% - 32px));
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(16, 24, 32, 0.84);
+  color: var(--ink);
+  font-weight: 900;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .game-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(460px, 66dvh) auto;
+  }
+
+  .control-panel {
+    overflow: visible;
+  }
+
+  .room-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .topbar {
+    min-height: 48px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .icon-button {
+    width: 70px;
+  }
+
+  .game-shell {
+    grid-template-rows: minmax(420px, 62dvh) auto;
+  }
+
+  .control-panel {
+    padding: 10px;
+  }
+
+  .stat-grid,
+  .power-grid,
+  .room-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .overlay-panel {
+    padding: 18px;
+  }
+}
